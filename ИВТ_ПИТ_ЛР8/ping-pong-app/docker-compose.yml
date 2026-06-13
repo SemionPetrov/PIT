@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  pong1:
+    build: .
+    container_name: pong-instance-1
+    environment:
+      - PORT=5000
+      - PONG_MESSAGE=Pong from instance 1!
+      - INSTANCE_NAME=pong-1
+    ports:
+      - "9001:5000"
+    restart: unless-stopped
+
+  pong2:
+    build: .
+    container_name: pong-instance-2
+    environment:
+      - PORT=5000
+      - PONG_MESSAGE=Pong from instance 2!
+      - INSTANCE_NAME=pong-2
+    ports:
+      - "9002:5000"
+    restart: unless-stopped
+
+  pong3:
+    build: .
+    container_name: pong-instance-3
+    environment:
+      - PORT=5000
+      - PONG_MESSAGE=Pong from instance 3!
+      - INSTANCE_NAME=pong-3
+    ports:
+      - "9003:5000"
+    restart: unless-stopped
